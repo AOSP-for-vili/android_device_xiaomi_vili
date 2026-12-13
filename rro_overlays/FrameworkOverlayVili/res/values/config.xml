@@ -337,11 +337,7 @@
          vendors to tune the curves to have exact same brightness for different refresh rate. So
          flicker could be observed at switch time. The issue is worse at the gamma lower end.
          In addition, human eyes are more sensitive to the flicker at darker environment.
-         To prevent flicker, we only support higher refresh rates if the display brightness is above
-         a threshold.
-         For example, no higher refresh rate if
-             display brightness <= disp0 && ambient brightness <= amb0
-             || display brightness <= disp1 && ambient brightness <= amb1
+         Prefer 120 Hz in low light to avoid the visible tint change when switching to 60 Hz.
          Brightness thresholds are paired with lux thresholds - they both have to be met.
          A negative brightness or lux value means that only one threshold should be used - e.g. if
          the brightness value is negative, only the lux threshold is applied. -->
@@ -354,6 +350,8 @@
     <integer-array name="config_ambientThresholdsOfPeakRefreshRate">
         <item>63</item>
     </integer-array>
+
+    <integer name="config_defaultRefreshRateInZone">120</integer>
 
     <!-- An array of arrays of side fingerprint sensor properties relative to each display.
          Note: this value is temporary and is expected to be queried directly
